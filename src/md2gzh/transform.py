@@ -1,0 +1,89 @@
+"""Convert Markdown to inline-only article HTML and optional local previews."""
+
+from html import escape
+from typing import Mapping, Optional, Union
+
+from .dom import Element, parse_fragment, serialize
+from .engine import render_markdown
+from .footnotes import add_footnotes
+from .themes import get_theme, validate_theme
+
+
+def _add_captions(parent: Element) -> None:
+    """Place a block-displayed caption after each image with nonempty alt text."""
+    children = []
+    for child in parent.children:
+        children.append(child)
+        if isinstance(child, Element):
+            _add_captions(child)
+            alt = child.attrs.get("alt") or ""
+            if child.tag == "img" and alt:
+                children.append(Element("span", children=[alt], theme_key="caption"))
+    parent.children = children
+
+
+def _apply_styles(node: Element, theme: Mapping[str, str], parent_tag: str = "") -> None:
+    """Apply tag defaults before source inline CSS so author intent wins."""
+    key = node.theme_key or node.tag
+    if node.tag == "code" and parent_tag == "pre":
+        key = "pre code"
+    default = theme.get(key, "").strip()
+    author = (node.attrs.get("style") or "").strip()
+    combined = "; ".join(part.rstrip(";") for part in (default, author) if part)
+    if combined:
+        node.attrs["style"] = combined + ";"
+    for child in node.children:
+        if isinstance(child, Element):
+            _apply_styles(child, theme, node.tag)
+
+
+def transform_html(html: str, theme: Mapping[str, str], *, footnotes: bool = False) -> str:
+    """Clean and style an HTML fragment using a resolved theme dictionary."""
+    resolved = validate_theme(theme)
+    tree = parse_fragment(html)
+    root = Element("section", children=tree.children, theme_key="body")
+    if footnotes:
+        add_footnotes(root)
+    _add_captions(root)
+    _apply_styles(root, resolved)
+    return serialize(root)
+
+
+def wrap_preview(fragment: str, title: str = "md2gzh preview") -> str:
+    """Wrap an article fragment in a phone-width standalone preview page."""
+    return (
+        '<!doctype html>\n<html lang="zh-CN">\n<head>\n'
+        '<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f"<title>{escape(title)}</title>\n</head>\n"
+        '<body style="margin: 0; padding: 16px; background-color: #eeeeee;">\n'
+        '<main style="max-width: 375px; margin: 0 auto; padding: 20px; '
+        'box-sizing: border-box; background-color: #ffffff;">\n'
+        f"{fragment}\n</main>\n</body>\n</html>\n"
+    )
+
+
+def convert(
+    source: str,
+    *,
+    theme: Union[str, Mapping[str, str]] = "classic",
+    theme_overrides: Optional[Mapping[str, str]] = None,
+    footnotes: bool = False,
+    preview: bool = False,
+    title: str = "md2gzh preview",
+) -> str:
+    """Render Markdown with built-in or custom inline styles.
+
+    A mapping theme extends classic. ``theme_overrides`` replaces individual
+    keys of the selected theme. Raw HTML is preserved, except style elements
+    and class/id attributes; this function is not an untrusted-HTML sanitizer.
+    """
+    if isinstance(theme, str):
+        resolved = get_theme(theme)
+    else:
+        resolved = get_theme(overrides=theme)
+    if theme_overrides is not None:
+        resolved.update(validate_theme(theme_overrides))
+    rendered = render_markdown(source)
+    fragment = transform_html(rendered, resolved, footnotes=footnotes)
+    return wrap_preview(fragment, title) if preview else fragment
