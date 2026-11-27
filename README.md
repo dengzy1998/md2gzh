@@ -141,14 +141,14 @@ md2gzh examples/article.md --theme ink --footnotes --preview -o preview.html
 
 ## 测试 / Testing
 
-<!-- TESTS: 183 passed -->
+<!-- TESTS: 340 cases -->
 
 ```sh
 python -m pip install markdown pytest
 python -m pytest
 ```
 
-Tests run from the repository root without installing md2gzh; `tests/conftest.py` adds `src` to the Python path. The suite checks every required element in all three themes, fragment guarantees, raw HTML, URL numbering and deduplication, image captions, escaped code and whitespace, Unicode, previews, theme validation, file errors, and the CLI entry point.
+Tests run from the repository root without installing md2gzh; `tests/conftest.py` adds `src` to the Python path. The suite checks every required element in all three themes, fragment guarantees, raw HTML, URL numbering and deduplication, image captions, escaped code and whitespace, Unicode, previews, theme validation, file errors, the CLI entry point, and seeded malformed HTML/Unicode inputs. Python-Markdown is the only runtime dependency and is declared with a compatible minimum version; build environments should resolve and review current versions before packaging.
 
 ## 路线图 / Roadmap
 

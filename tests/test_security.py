@@ -212,3 +212,23 @@ def test_comments_and_text_count_toward_node_budget(monkeypatch, content):
 def test_large_api_theme_is_rejected():
     with pytest.raises(ValueError, match='theme exceeds size limit'):
         convert('text', theme={'p': 'x' * (256 * 1024 + 1)})
+
+
+@pytest.mark.parametrize('seed', range(79))
+def test_seeded_malformed_html_unicode_fragments_serialize_deterministically(seed):
+    import random
+    alphabet = '<>/!="\'&;#x0123中𠀀😀\u0301\u200d\n\t'
+    rng = random.Random(seed)
+    source = ''.join(rng.choice(alphabet) for _ in range(rng.randrange(0, 700)))
+    def render():
+        try:
+            return ('html', convert(source, footnotes=bool(seed & 1)))
+        except ValueError as exc:
+            return ('error', str(exc))
+
+    first, second = render(), render()
+    assert first == second
+    if first[0] == 'html':
+        first[1].encode('utf-8')
+    else:
+        assert first[1] == 'HTML nesting exceeds limit'
