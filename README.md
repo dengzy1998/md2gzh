@@ -131,6 +131,9 @@ custom = convert("正文", theme_overrides={"p": "line-height: 2; margin: 1em 0;
 
 `convert()` returns an HTML string. `theme` accepts a built-in name or a mapping extending `classic`; `theme_overrides` replaces individual keys of that resolved theme. A `title` argument sets the escaped preview page title. Each conversion has its own theme copy and footnote numbering.
 
+`theme=None` is invalid: omit `theme` to select `classic`. Invalid theme values
+raise `ValueError`; theme dictionaries must map string keys to CSS strings.
+
 ## 示例 / Examples
 
 `examples/article.md` 包含中文文章、图片、表格、代码和外链；`examples/theme.json` 展示局部覆盖。
@@ -141,7 +144,7 @@ md2gzh examples/article.md --theme ink --footnotes --preview -o preview.html
 
 ## 测试 / Testing
 
-<!-- TESTS: 340 cases -->
+<!-- TESTS: 460 cases -->
 
 ```sh
 python -m pip install markdown pytest
@@ -183,3 +186,8 @@ or write failure. Output symlinks and nonregular files are rejected; replacing
 a hardlink leaves the other name unchanged. Use trusted output directories and
 parent paths. Raw author HTML remains trusted content as described above;
 these resource checks do not make the formatter an HTML sanitizer.
+
+## Round 4 review
+
+See [ROUND4_REVIEW.md](ROUND4_REVIEW.md) for API findings, dependency audit
+limits, large-input profiling, and verification evidence.

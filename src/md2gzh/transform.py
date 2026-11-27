@@ -86,7 +86,7 @@ def convert(
     if isinstance(theme, str):
         resolved = get_theme(theme)
     else:
-        resolved = get_theme(overrides=theme)
+        resolved = get_theme(overrides=validate_theme(theme))
     if theme_overrides is not None:
         resolved.update(validate_theme(theme_overrides))
     rendered = render_markdown(source)

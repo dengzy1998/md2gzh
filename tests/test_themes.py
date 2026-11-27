@@ -76,3 +76,27 @@ def test_unknown_theme_lists_available_names():
 
 def test_empty_theme_overrides_keep_base():
     assert get_theme(overrides={}) == get_theme()
+
+
+@pytest.mark.parametrize("theme", [None, 0, False, [], (), {"p": None}])
+def test_convert_rejects_invalid_theme_instead_of_defaulting(theme):
+    with pytest.raises(ValueError, match="mapping element names to CSS strings"):
+        convert("text", theme=theme)
+
+
+@pytest.mark.parametrize("theme", ["classic", "minimal", "ink"])
+@pytest.mark.parametrize("preview", [False, True])
+@pytest.mark.parametrize("footnotes", [False, True])
+def test_theme_override_and_link_modes_compose(theme, preview, footnotes, inspect_html):
+    source = "# 中 English\n\n[link](https://example.com/?a=1&b=2)\n\n![说明](image.png)"
+    html = convert(source, theme=theme, preview=preview, footnotes=footnotes,
+                   title="<Title & test>", theme_overrides={"p": "color: purple;"})
+    doc = inspect_html(html)
+    assert "color: purple;" in doc.all("p")[0].attrs["style"]
+    assert len(doc.all("sup")) == int(footnotes)
+    assert len(doc.all("a")) == int(not footnotes)
+    assert doc.all("img")[0].attrs["alt"] == "说明"
+    assert "说明" in html
+    assert html.startswith("<!doctype html>") == preview
+    if preview:
+        assert "&lt;Title &amp; test&gt;" in html

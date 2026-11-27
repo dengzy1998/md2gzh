@@ -161,3 +161,10 @@ def test_empty_input_yields_valid_empty_fragment(source, inspect_html):
     doc = inspect_html(convert(source))
     assert len(doc.all("section")) == 1
     assert not doc.all("p")
+
+
+@pytest.mark.parametrize("codepoint", range(0x4E00, 0x4E66))
+def test_large_unicode_corpus_round_trips_as_text(codepoint, inspect_html):
+    text = chr(codepoint) + " & < > 😀"
+    paragraph = inspect_html(convert(text)).all("p")[0]
+    assert paragraph.text == text
