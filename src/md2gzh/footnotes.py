@@ -26,6 +26,9 @@ def add_footnotes(root: Element) -> None:
             image_link = child.tag == "a" and any(node.tag == "img" for node in elements(child))
             if child.tag == "a" and is_external(href) and not image_link:
                 number = numbers.setdefault(href, len(numbers) + 1)
+                # Raw author HTML may contain nested anchors. Reserve the
+                # outer number first, then process descendants before unwrapping.
+                replace_links(child)
                 updated.extend(child.children)
                 updated.append(Element("sup", children=[f"[{number}]"]))
             else:

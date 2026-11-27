@@ -102,7 +102,9 @@ Keys are element names such as `p`, `h1`, `a`, `table`, `th`, `td`, and `pre`. S
 
 转换后，正文保留链接文字，后面出现上标 `[1]`、`[2]`，文末追加 **链接 / Links** 有序列表和两个完整网址。同一网址重复引用时复用编号，每次转换从 1 开始。
 
-External links become superscript references and a numbered URL list. Anchor links (`#section`), relative links, and linked images remain links. Absolute URLs (including `mailto:`) and protocol-relative URLs (`//example.com`) are treated as external. Images themselves never become references. Without `--footnotes`, links retain their `href` and inline styling. Endnote URLs are plain text, ready for readers to copy.
+External links become superscript references and a numbered URL list. Anchor links (`#section`), relative links, and linked images remain links. Absolute URLs (including `mailto:`) and protocol-relative URLs (`//example.com`) are treated as external. Images themselves never become references. Without `--footnotes`, links retain their `href` and inline styling. Endnote URLs are plain text, ready for readers to copy. Nested raw HTML
+anchors also receive references, with numbers assigned in source traversal
+order; this does not repair malformed HTML to match a browser DOM.
 
 ## 输出保证 / Guarantees
 
@@ -144,7 +146,7 @@ md2gzh examples/article.md --theme ink --footnotes --preview -o preview.html
 
 ## 测试 / Testing
 
-<!-- TESTS: 460 cases -->
+<!-- TESTS: 616 cases -->
 
 ```sh
 python -m pip install markdown pytest
@@ -191,3 +193,11 @@ these resource checks do not make the formatter an HTML sanitizer.
 
 See [ROUND4_REVIEW.md](ROUND4_REVIEW.md) for API findings, dependency audit
 limits, large-input profiling, and verification evidence.
+
+## Round 5 review and benchmarks
+
+See [ROUND5_REVIEW.md](ROUND5_REVIEW.md) for fixes, API compatibility, dependency
+review and performance results. Run `python tools/benchmark.py` from a checkout
+to emit JSON with three timing samples, their median, a separate cProfile run,
+and a separate tracemalloc peak. Timing is descriptive, with no machine-specific
+pass/fail threshold. Python allocation peaks exclude native codec memory.
