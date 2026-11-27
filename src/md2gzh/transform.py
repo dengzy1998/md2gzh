@@ -3,7 +3,7 @@
 from html import escape
 from typing import Mapping, Optional, Union
 
-from .dom import Element, parse_fragment, serialize
+from .dom import MAX_OUTPUT_BYTES, Element, parse_fragment, serialize
 from .engine import render_markdown
 from .footnotes import add_footnotes
 from .themes import get_theme, validate_theme
@@ -22,8 +22,10 @@ def _add_captions(parent: Element) -> None:
     parent.children = children
 
 
-def _apply_styles(node: Element, theme: Mapping[str, str], parent_tag: str = "") -> None:
+def _apply_styles(node: Element, theme: Mapping[str, str], parent_tag: str = "", _budget=None) -> None:
     """Apply tag defaults before source inline CSS so author intent wins."""
+    if _budget is None:
+        _budget = [0]
     key = node.theme_key or node.tag
     if node.tag == "code" and parent_tag == "pre":
         key = "pre code"
@@ -31,10 +33,13 @@ def _apply_styles(node: Element, theme: Mapping[str, str], parent_tag: str = "")
     author = (node.attrs.get("style") or "").strip()
     combined = "; ".join(part.rstrip(";") for part in (default, author) if part)
     if combined:
+        _budget[0] += len(combined.encode("utf-8")) + 1
+        if _budget[0] > MAX_OUTPUT_BYTES:
+            raise ValueError("HTML output size limit exceeded during styling")
         node.attrs["style"] = combined + ";"
     for child in node.children:
         if isinstance(child, Element):
-            _apply_styles(child, theme, node.tag)
+            _apply_styles(child, theme, node.tag, _budget)
 
 
 def transform_html(html: str, theme: Mapping[str, str], *, footnotes: bool = False) -> str:

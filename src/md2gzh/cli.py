@@ -9,6 +9,7 @@ from typing import Dict, Optional, Sequence
 from . import __version__
 from .themes import get_theme, validate_theme
 from .transform import convert
+from .safeio import atomic_write, read_bytes, read_stream
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -30,9 +31,9 @@ def _parser() -> argparse.ArgumentParser:
 
 def _load_theme_file(path: Path) -> Dict[str, str]:
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(read_bytes(path, 256 * 1024).decode("utf-8-sig"))
         return validate_theme(data)
-    except (OSError, UnicodeError, ValueError) as exc:
+    except (OSError, UnicodeError, ValueError, RuntimeError) as exc:
         raise ValueError(f"cannot load theme file '{path}': {exc}") from exc
 
 
@@ -45,9 +46,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if args.theme_file is not None:
             theme.update(_load_theme_file(args.theme_file))
         if args.input == "-":
-            source = sys.stdin.read()
+            source = read_stream(sys.stdin)
         else:
-            source = Path(args.input).read_text(encoding="utf-8")
+            source = read_bytes(args.input).decode("utf-8-sig")
         html = convert(
             source, theme=theme, footnotes=args.footnotes, preview=args.preview,
             title="md2gzh preview" if args.input == "-" else Path(args.input).name,
@@ -60,8 +61,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             destination = args.output if args.output is not None else Path(args.input).with_suffix(".html")
             if args.input != "-" and destination.resolve() == Path(args.input).resolve():
                 raise ValueError("output path must differ from the input file")
-            destination.write_text(html, encoding="utf-8")
-    except (OSError, UnicodeError, ValueError) as exc:
+            atomic_write(destination, html)
+    except (OSError, UnicodeError, ValueError, RuntimeError) as exc:
         print(f"md2gzh: {exc}", file=sys.stderr)
         return 1
     return 0

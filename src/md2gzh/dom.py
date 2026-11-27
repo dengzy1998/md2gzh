@@ -5,6 +5,12 @@ from html import escape
 from html.parser import HTMLParser
 from typing import Dict, Iterator, List, Optional, Union
 
+from .safeio import MAX_INPUT_BYTES
+
+MAX_NESTING = 100
+MAX_NODES = 100_000
+MAX_OUTPUT_BYTES = 32 * 1024 * 1024
+
 
 VOID_ELEMENTS = frozenset({
     "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
@@ -40,6 +46,13 @@ class FragmentParser(HTMLParser):
         self.root = Element("")
         self.stack = [self.root]
         self.dropping_style = False
+        self.node_count = 0
+
+    def _append_node(self, node: Node) -> None:
+        self.node_count += 1
+        if self.node_count > MAX_NODES:
+            raise ValueError("HTML node count exceeds limit")
+        self.stack[-1].children.append(node)
 
     def handle_starttag(self, tag: str, attrs: List[tuple]) -> None:
         if tag == "style":
@@ -47,8 +60,10 @@ class FragmentParser(HTMLParser):
             return
         if self.dropping_style:
             return
+        if len(self.stack) >= MAX_NESTING:
+            raise ValueError("HTML nesting exceeds limit")
         node = Element(tag, {key: value for key, value in attrs if key not in {"class", "id"}})
-        self.stack[-1].children.append(node)
+        self._append_node(node)
         if tag not in VOID_ELEMENTS:
             self.stack.append(node)
 
@@ -71,15 +86,17 @@ class FragmentParser(HTMLParser):
 
     def handle_data(self, data: str) -> None:
         if not self.dropping_style:
-            self.stack[-1].children.append(data)
+            self._append_node(data)
 
     def handle_comment(self, data: str) -> None:
         if not self.dropping_style:
-            self.stack[-1].children.append(Comment(data))
+            self._append_node(Comment(data))
 
 
 def parse_fragment(html: str) -> Element:
     """Parse generated HTML without relying on a browser or third-party DOM."""
+    if len(html) > MAX_INPUT_BYTES * 4 or len(html.encode("utf-8")) > MAX_INPUT_BYTES * 4:
+        raise ValueError("HTML exceeds size limit")
     parser = FragmentParser()
     parser.feed(html)
     parser.close()
@@ -95,22 +112,35 @@ def elements(root: Element) -> Iterator[Element]:
 
 
 def serialize(node: Node) -> str:
-    """Serialize escaped text and attributes, preserving code whitespace."""
-    if isinstance(node, str):
-        return escape(node, quote=False)
-    if isinstance(node, Comment):
-        return "<!--" + node.text + "-->"
-    # Script elements use HTML's raw-text parsing mode. Escaping their text
-    # would silently rewrite author HTML; this formatter is not a sanitizer.
-    children = "".join(
-        child if node.tag == "script" and isinstance(child, str) else serialize(child)
-        for child in node.children
-    )
-    if not node.tag:
-        return children
-    attrs = "".join(
-        " " + key if value is None else f' {key}="{escape(value, quote=True)}"'
-        for key, value in node.attrs.items()
-    )
-    opening = f"<{node.tag}{attrs}>"
-    return opening if node.tag in VOID_ELEMENTS else opening + children + f"</{node.tag}>"
+    """Serialize escaped chunks under a total UTF-8 output budget."""
+    def chunks(item):
+        if isinstance(item, str):
+            yield escape(item, quote=False)
+            return
+        if isinstance(item, Comment):
+            yield "<!--" + item.text + "-->"
+            return
+        if item.tag:
+            attrs = "".join(
+                " " + key if value is None else f' {key}="{escape(value, quote=True)}"'
+                for key, value in item.attrs.items()
+            )
+            yield f"<{item.tag}{attrs}>"
+            if item.tag in VOID_ELEMENTS:
+                return
+        for child in item.children:
+            # Preserve the explicitly trusted author-HTML contract for scripts.
+            if item.tag == "script" and isinstance(child, str):
+                yield child
+            else:
+                yield from chunks(child)
+        if item.tag:
+            yield f"</{item.tag}>"
+
+    parts, total = [], 0
+    for part in chunks(node):
+        total += len(part.encode("utf-8"))
+        if total > MAX_OUTPUT_BYTES:
+            raise ValueError("HTML output size limit exceeded")
+        parts.append(part)
+    return "".join(parts)

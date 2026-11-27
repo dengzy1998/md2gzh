@@ -159,3 +159,27 @@ Tests run from the repository root without installing md2gzh; `tests/conftest.py
 ## 许可证 / License
 
 MIT，详见 [LICENSE](LICENSE)。
+
+## Resource limits and safe file output
+
+Markdown files, stdin, and the conversion API accept up to 4 MiB of UTF-8 text.
+Theme files and API theme mappings are limited to 256 KiB. Generated HTML input
+to the fragment transformer is limited to 16 MiB, the parser stack to 100
+entries, and the tree to 100,000 nodes including text and comments. Each prose
+block may contain up to 4,096 inline syntax markers (backslash, backtick,
+asterisk, underscore, brackets, exclamation mark, and less-than sign); fenced
+code is excluded from this complexity check. Excessive Markdown nesting is
+reported as an operational error.
+
+Styling and serialization enforce a 32 MiB article-fragment budget to prevent
+large theme rules from multiplying into enormous output. Preview framing adds
+a small wrapper and the escaped title. These limits bound common amplification
+cases, not total process memory or execution time.
+
+File inputs and themes must be regular files; file reads reject FIFOs and
+devices without blocking. UTF-8 BOMs are accepted. Output is staged beside the
+destination and atomically replaced, preserving an existing file on encoding
+or write failure. Output symlinks and nonregular files are rejected; replacing
+a hardlink leaves the other name unchanged. Use trusted output directories and
+parent paths. Raw author HTML remains trusted content as described above;
+these resource checks do not make the formatter an HTML sanitizer.

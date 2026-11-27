@@ -7,6 +7,10 @@ from markdown import Markdown, util
 from markdown.extensions.fenced_code import FencedBlockPreprocessor
 from markdown.preprocessors import NormalizeWhitespace
 
+from .safeio import MAX_INPUT_BYTES
+
+MAX_INLINE_MARKERS = 4096
+
 
 class PreserveFencedWhitespace(NormalizeWhitespace):
     """Normalize prose without expanding tabs or trimming blank code lines.
@@ -21,6 +25,11 @@ class PreserveFencedWhitespace(NormalizeWhitespace):
         source = source.replace("\r\n", "\n").replace("\r", "\n") + "\n\n"
 
         def normalize(text: str) -> str:
+            # Inline substitutions repeatedly copy their containing block.
+            # Bound formatting density outside fenced code, not code contents.
+            for block in re.split(r"\n[ \t]*\n", text):
+                if sum(char in "\\`*_[]!<" for char in block) > MAX_INLINE_MARKERS:
+                    raise ValueError("Markdown inline complexity exceeds limit")
             return re.sub(r"(?<=\n) +\n", "\n", text.expandtabs(self.md.tab_length))
 
         pieces = []
@@ -35,8 +44,14 @@ class PreserveFencedWhitespace(NormalizeWhitespace):
 
 def render_markdown(source: str) -> str:
     """Render only the supported extensions, preserving fenced-code bodies."""
+    if len(source) > MAX_INPUT_BYTES or len(source.encode("utf-8")) > MAX_INPUT_BYTES:
+        raise ValueError("Markdown exceeds size limit")
+    source = source.lstrip("\ufeff")
     converter = Markdown(extensions=["fenced_code", "tables", "sane_lists"])
     converter.preprocessors.register(
         PreserveFencedWhitespace(converter), "normalize_whitespace", 30,
     )
-    return converter.convert(source)
+    try:
+        return converter.convert(source)
+    except RecursionError as exc:
+        raise ValueError("Markdown nesting exceeds limit") from exc
