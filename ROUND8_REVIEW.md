@@ -11,8 +11,8 @@ HTML parser and serializer. Link graph cases check first-seen URL numbering,
 image-link exclusion, local links and captions. Fenced-code inputs verify
 verbatim tabs, blank lines, markup and ordering across themes.
 
-AST comparisons against round 7 found no public function/method signature or
-annotated model field changes (31 functions, 5 fields).
+Fresh AST comparisons against round 7 found no public function/method signature
+or annotated model field changes (21 public functions/methods, 5 fields).
 
 ## Dependency review
 
@@ -38,8 +38,40 @@ Python-Markdown inline/tree processing dominates both workloads. Timings
 varied with host load; allocation peaks scaled close to input size. No
 performance rewrite was indicated.
 
-## Final checks
+## Final checks — resume 3 (2026-11-28 UTC)
 
-The full suite, API comparison, offline credential scan, packaging smoke checks
-and final working-tree verification are recorded by the round-8 build session.
-Publication status is reported separately and is not implied here.
+Verified the existing round-8 commit and clean working tree before making this
+documentation follow-up. A fresh full suite passed: **1,454 passed in
+58.41s**, with no failures, errors or skips. The existing round-8 commit contains the
+test expansion reported above.
+
+Fresh-lens checks of the generated fuzz cases, Unicode boundaries, public API
+contracts and saved performance profiles found no further correctness fix.
+Dependency versions still match the audit above; `pip check` passed. The saved
+round-8 profiles were inspected rather than rerun; the advisory review above
+was not a new online vulnerability scan during this resumption.
+
+Verification used an explicit `--basetemp` on the workspace disk, never the
+system `/tmp`. The preferred `~/workspace/xingchi-burn/tmp` is outside this
+session's writable sandbox, so the permitted sibling workspace path was used:
+
+```sh
+../.venv-tools/bin/python -m pytest -q \
+  --basetemp=/home/hatch/workspace/opensource-prebuild/build-notes/round8-resume3-tmp/md2gzh
+```
+
+The parent directory must exist before pytest starts. Initial fixture setup
+errors from a missing parent were corrected before the successful full run.
+
+A fresh wheel built offline using host setuptools 68.1.2 and wheel 0.42.0;
+packaged imports and `python -m md2gzh --help` passed outside the source tree.
+The shared test environment has no setuptools, so the build exposed the host
+build packages without downloading dependencies. Offline credential-pattern
+and entropy scans cover candidate source files and reachable local Git blobs;
+no candidates were found. This is a scoped offline scan, not a guarantee that
+all possible secrets or vulnerabilities are detectable.
+
+The shared workspace `build-notes/oss-round8-resume3-summary.json` records
+final commit hashes, scan evidence, and exact publication outcomes. Publication
+is gated on green suites and a clean final scan; a failed push leaves the local
+commits intact and receives no further retry in this resumption.
