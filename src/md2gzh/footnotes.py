@@ -22,7 +22,8 @@ def add_footnotes(root: Element) -> None:
             if not isinstance(child, Element):
                 updated.append(child)
                 continue
-            href = child.attrs.get("href") or ""
+            raw_href = child.attrs.get("href") or ""
+            href = raw_href.strip()
             image_link = child.tag == "a" and any(node.tag == "img" for node in elements(child))
             if child.tag == "a" and is_external(href) and not image_link:
                 number = numbers.setdefault(href, len(numbers) + 1)

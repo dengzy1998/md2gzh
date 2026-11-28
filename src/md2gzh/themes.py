@@ -86,7 +86,12 @@ def validate_theme(theme: object) -> Dict[str, str]:
         for key, value in theme.items()
     ):
         raise ValueError("theme must be a JSON object mapping element names to CSS strings")
-    if sum(len(key.encode("utf-8")) + len(value.encode("utf-8")) for key, value in theme.items()) > 256 * 1024:
+    try:
+        size = sum(len(key.encode("utf-8")) + len(value.encode("utf-8"))
+                   for key, value in theme.items())
+    except UnicodeEncodeError as exc:
+        raise ValueError("theme must contain valid UTF-8 text") from exc
+    if size > 256 * 1024:
         raise ValueError("theme exceeds size limit")
     return dict(theme)
 
