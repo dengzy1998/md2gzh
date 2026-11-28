@@ -146,7 +146,7 @@ md2gzh examples/article.md --theme ink --footnotes --preview -o preview.html
 
 ## 测试 / Testing
 
-<!-- TESTS: 1104 cases -->
+<!-- TESTS: 1454 cases -->
 
 ```sh
 python -m pip install markdown pytest
@@ -210,3 +210,10 @@ Round-7 measurements and profile summaries are saved in
 See [ROUND7_REVIEW.md](ROUND7_REVIEW.md) for preview-boundary findings,
 generated Unicode/HTML probes, API compatibility, performance profiling,
 dependency review and final test results.
+
+## Round 8 review
+
+See [ROUND8_REVIEW.md](ROUND8_REVIEW.md) for generated HTML/link-graph checks,
+fenced-code preservation, API stability, profiling and dependency review.
+The recorded round-8 profiles are in
+[tools/round8-benchmark.json](tools/round8-benchmark.json).
