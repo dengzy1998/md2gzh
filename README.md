@@ -14,7 +14,7 @@ Pasting often breaks formatting, basic features in plugin-based editors can sit 
 
 ## 安装 / Install
 
-需要 Python 3.9 或更新版本。唯一运行时依赖是 [Python-Markdown](https://python-markdown.github.io/)。
+需要 Python 3.9 或更新版本。唯一运行时依赖是 [Python-Markdown](https://python-markdown.github.io/) 3.8.1 或更新版本。
 
 ```sh
 pip install md2gzh
@@ -62,7 +62,7 @@ md2gzh --help
 
 `--preview` 生成完整页面，含 doctype、UTF-8 声明、viewport 和最大宽度 375px 的容器。它仅用于本地预览，不会启动浏览器或服务器。默认生成带一个外层 `<section>` 的 HTML 片段。
 
-Input and output files use UTF-8. `--stdout` and `-o` are mutually exclusive. Operational errors print `md2gzh: <message>` to stderr and exit 1; invalid command syntax exits 2. The input file cannot be used as its own output.
+Input and output files use UTF-8. `--stdout` and `-o` are mutually exclusive. Operational errors print `md2gzh: <message>` to stderr and exit 1; invalid command syntax exits 2. The input file cannot be used as its own output. The declared Markdown minimum is 3.8.1 to include the upstream malformed-HTML exception fix.
 
 ## 主题 / Themes
 
@@ -146,14 +146,14 @@ md2gzh examples/article.md --theme ink --footnotes --preview -o preview.html
 
 ## 测试 / Testing
 
-<!-- TESTS: 809 cases -->
+<!-- TESTS: 1104 cases -->
 
 ```sh
 python -m pip install markdown pytest
 python -m pytest
 ```
 
-Tests run from the repository root without installing md2gzh; `tests/conftest.py` adds `src` to the Python path. The suite checks every required element in all three themes, fragment guarantees, raw HTML, URL numbering and deduplication, image captions, escaped code and whitespace, Unicode, previews, theme validation, file errors, the CLI entry point, and seeded malformed HTML/Unicode inputs. Round-6 cases add trimmed endnote URLs and clear `ValueError` handling for invalid UTF-8 theme text. Python-Markdown is the only runtime dependency and is declared with a compatible minimum version; build environments should resolve and review current versions before packaging.
+Tests run from the repository root without installing md2gzh; `tests/conftest.py` adds `src` to the Python path. The suite checks every required element in all three themes, fragment guarantees, raw HTML, URL numbering and deduplication, image captions, escaped code and whitespace, Unicode, previews, theme validation, file errors, the CLI entry point, and seeded malformed HTML/Unicode inputs. Round-6 cases add trimmed endnote URLs and clear `ValueError` handling for invalid UTF-8 theme text. Round-7 cases add seeded Markdown/HTML edge inputs and preview title UTF-8/output-size regressions. Python-Markdown is the only runtime dependency and is declared with a compatible minimum version; build environments should resolve and review current versions before packaging.
 
 ## 路线图 / Roadmap
 
@@ -177,9 +177,10 @@ code is excluded from this complexity check. Excessive Markdown nesting is
 reported as an operational error.
 
 Styling and serialization enforce a 32 MiB article-fragment budget to prevent
-large theme rules from multiplying into enormous output. Preview framing adds
-a small wrapper and the escaped title. These limits bound common amplification
-cases, not total process memory or execution time.
+large theme rules from multiplying into enormous output. Preview framing and
+its escaped title are included in the same 32 MiB final-document budget; preview
+titles must be valid UTF-8 text. These limits bound common amplification cases,
+not total process memory or execution time.
 
 File inputs and themes must be regular files; file reads reject FIFOs and
 devices without blocking. UTF-8 BOMs are accepted. Output is staged beside the
@@ -201,3 +202,11 @@ review and performance results. Run `python tools/benchmark.py` from a checkout
 to emit JSON with three timing samples, their median, a separate cProfile run,
 and a separate tracemalloc peak. Timing is descriptive, with no machine-specific
 pass/fail threshold. Python allocation peaks exclude native codec memory.
+Round-7 measurements and profile summaries are saved in
+[tools/round7-benchmark.json](tools/round7-benchmark.json).
+
+## Round 7 review
+
+See [ROUND7_REVIEW.md](ROUND7_REVIEW.md) for preview-boundary findings,
+generated Unicode/HTML probes, API compatibility, performance profiling,
+dependency review and final test results.

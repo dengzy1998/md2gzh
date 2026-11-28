@@ -56,16 +56,50 @@ def transform_html(html: str, theme: Mapping[str, str], *, footnotes: bool = Fal
 
 def wrap_preview(fragment: str, title: str = "md2gzh preview") -> str:
     """Wrap an article fragment in a phone-width standalone preview page."""
-    return (
-        '<!doctype html>\n<html lang="zh-CN">\n<head>\n'
-        '<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        f"<title>{escape(title)}</title>\n</head>\n"
-        '<body style="margin: 0; padding: 16px; background-color: #eeeeee;">\n'
-        '<main style="max-width: 375px; margin: 0 auto; padding: 20px; '
-        'box-sizing: border-box; background-color: #ffffff;">\n'
-        f"{fragment}\n</main>\n</body>\n</html>\n"
-    )
+    if not isinstance(title, str) or not isinstance(fragment, str):
+        raise ValueError("preview title and fragment must be strings")
+
+    prefix = ('<!doctype html>\n<html lang="zh-CN">\n<head>\n'
+              '<meta charset="utf-8">\n'
+              '<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>')
+    middle = ('</title>\n</head>\n'
+              '<body style="margin: 0; padding: 16px; background-color: #eeeeee;">\n'
+              '<main style="max-width: 375px; margin: 0 auto; padding: 20px; '
+              'box-sizing: border-box; background-color: #ffffff;">\n')
+    suffix = "\n</main>\n</body>\n</html>\n"
+
+    def utf8_size(value: str, budget: int) -> int:
+        size = 0
+        for char in value:
+            code = ord(char)
+            if 0xD800 <= code <= 0xDFFF:
+                raise ValueError("preview content must contain valid UTF-8 text")
+            size += 1 if code <= 0x7F else 2 if code <= 0x7FF else 3 if code <= 0xFFFF else 4
+            if size > budget:
+                raise ValueError("HTML output size limit exceeded")
+        return size
+
+    fixed_size = len(prefix) + len(middle) + len(suffix)
+    remaining = MAX_OUTPUT_BYTES - fixed_size
+    fragment_size = utf8_size(fragment, remaining)
+    remaining -= fragment_size
+    title_size = 0
+    for char in title:
+        code = ord(char)
+        if 0xD800 <= code <= 0xDFFF:
+            raise ValueError("preview content must contain valid UTF-8 text")
+        if char == "&":
+            title_size += 5
+        elif char in "<>":
+            title_size += 4
+        elif char in {'"', "'"}:
+            title_size += 6
+        else:
+            title_size += 1 if code <= 0x7F else 2 if code <= 0x7FF else 3 if code <= 0xFFFF else 4
+        if title_size > remaining:
+            raise ValueError("HTML output size limit exceeded")
+
+    return prefix + escape(title) + middle + fragment + suffix
 
 
 def convert(
