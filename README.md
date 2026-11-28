@@ -146,7 +146,7 @@ md2gzh examples/article.md --theme ink --footnotes --preview -o preview.html
 
 ## 测试 / Testing
 
-<!-- TESTS: 1454 cases -->
+<!-- TESTS: 2574 cases -->
 
 ```sh
 python -m pip install markdown pytest
@@ -225,3 +225,9 @@ probes, API stability, performance profiles, dependency-audit limits and
 final test results. Run tests with `--basetemp="$PWD/.pytest-tmp-round9/full"`
 from this project root. Fresh profiles are in
 [tools/round9-benchmark.json](tools/round9-benchmark.json).
+
+## Round 10 review
+
+See [ROUND10_REVIEW.md](ROUND10_REVIEW.md) for the review/fix/re-review chains,
+Unicode and generated regression coverage, final suite count, API/dependency
+audit limits, and fresh [performance profiles](tools/round10-benchmark.json).
