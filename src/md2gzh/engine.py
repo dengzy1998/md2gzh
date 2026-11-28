@@ -44,7 +44,15 @@ class PreserveFencedWhitespace(NormalizeWhitespace):
 
 def render_markdown(source: str) -> str:
     """Render only the supported extensions, preserving fenced-code bodies."""
-    if len(source) > MAX_INPUT_BYTES or len(source.encode("utf-8")) > MAX_INPUT_BYTES:
+    if len(source) > MAX_INPUT_BYTES:
+        raise ValueError("Markdown exceeds size limit")
+    try:
+        encoded_size = len(source.encode("utf-8"))
+    except UnicodeEncodeError as exc:
+        # Preserve the public UnicodeError/ValueError exception hierarchy.
+        raise UnicodeEncodeError(exc.encoding, exc.object, exc.start, exc.end,
+                                 "Markdown must contain valid UTF-8 text") from exc
+    if encoded_size > MAX_INPUT_BYTES:
         raise ValueError("Markdown exceeds size limit")
     source = source.lstrip("\ufeff")
     converter = Markdown(extensions=["fenced_code", "tables", "sane_lists"])

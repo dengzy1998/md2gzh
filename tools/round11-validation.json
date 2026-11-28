@@ -1,0 +1,38 @@
+{
+  "project": "md2gzh",
+  "date": "2026-11-28",
+  "backlog_item": 150,
+  "round": 11,
+  "baseline": 2574,
+  "passed": 3814,
+  "added": 1240,
+  "growth_percent": 48.17,
+  "seconds": 42.13,
+  "unchanged_api_members": 26,
+  "performance_workloads": 4,
+  "findings": [
+    "Preserve UnicodeEncodeError hierarchy and metadata while improving UTF-8 diagnostics; reject oversized Markdown/HTML before encoding; reject oversized theme entries before encoding and stop at the aggregate byte budget."
+  ],
+  "files": [
+    "README.md",
+    "SECURITY_REVIEW.md",
+    "ROUND11_REVIEW.md",
+    "src/md2gzh/dom.py",
+    "src/md2gzh/engine.py",
+    "src/md2gzh/themes.py",
+    "tests/test_round11.py",
+    "tools/round11-audit.json",
+    "tools/round11-benchmark.json",
+    "tools/round11-budget-probe.json",
+    "tools/round11-package.json",
+    "tools/round11-validation.json"
+  ],
+  "test_log": ".pytest-tmp-round11/final.log",
+  "review_cycles": {
+    "fuzzing": 8,
+    "unicode": 7,
+    "api_stability": 7,
+    "performance_profiling": 7,
+    "dependency_update_audit": 6
+  }
+}

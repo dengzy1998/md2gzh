@@ -95,7 +95,15 @@ class FragmentParser(HTMLParser):
 
 def parse_fragment(html: str) -> Element:
     """Parse generated HTML without relying on a browser or third-party DOM."""
-    if len(html) > MAX_INPUT_BYTES * 4 or len(html.encode("utf-8")) > MAX_INPUT_BYTES * 4:
+    if len(html) > MAX_INPUT_BYTES * 4:
+        raise ValueError("HTML exceeds size limit")
+    try:
+        encoded_size = len(html.encode("utf-8"))
+    except UnicodeEncodeError as exc:
+        # Preserve the public UnicodeError/ValueError exception hierarchy.
+        raise UnicodeEncodeError(exc.encoding, exc.object, exc.start, exc.end,
+                                 "HTML must contain valid UTF-8 text") from exc
+    if encoded_size > MAX_INPUT_BYTES * 4:
         raise ValueError("HTML exceeds size limit")
     parser = FragmentParser()
     parser.feed(html)

@@ -1,0 +1,17 @@
+{
+  "baseline": "e131f61",
+  "probe": "Reject oversize theme before allocating encoded copies",
+  "note": "Input allocated before tracing; Python allocations only, descriptive evidence.",
+  "results": [
+    {
+      "implementation": "round10",
+      "input_characters": 1048576,
+      "python_peak_bytes": 1049612
+    },
+    {
+      "implementation": "round11",
+      "input_characters": 1048576,
+      "python_peak_bytes": 504
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "project": "md2gzh",
+  "wheel": "md2gzh-0.1.0-py3-none-any.whl",
+  "offline_build": "passed",
+  "isolated_import_and_cli": "passed"
+}

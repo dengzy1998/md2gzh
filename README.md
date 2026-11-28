@@ -168,6 +168,10 @@ MIT，详见 [LICENSE](LICENSE)。
 ## Resource limits and safe file output
 
 Markdown files, stdin, and the conversion API accept up to 4 MiB of UTF-8 text.
+Invalid UTF-8 Markdown and HTML raise a clear `UnicodeEncodeError` (also a
+`UnicodeError` and `ValueError`), including isolated Python surrogates. Character-count guards reject obviously oversized input
+before allocating UTF-8 copies. Theme validation also stops as soon as its
+aggregate byte budget is exceeded.
 Theme files and API theme mappings are limited to 256 KiB. Generated HTML input
 to the fragment transformer is limited to 16 MiB, the parser stack to 100
 entries, and the tree to 100,000 nodes including text and comments. Each prose
@@ -231,3 +235,10 @@ from this project root. Fresh profiles are in
 See [ROUND10_REVIEW.md](ROUND10_REVIEW.md) for the review/fix/re-review chains,
 Unicode and generated regression coverage, final suite count, API/dependency
 audit limits, and fresh [performance profiles](tools/round10-benchmark.json).
+
+
+## Round 11 review
+
+See [ROUND11_REVIEW.md](ROUND11_REVIEW.md) for UTF-8 and allocation-order
+findings, generated HTML/Unicode/URL regressions, final suite counts, API and
+dependency audit limits, and fresh [performance profiles](tools/round11-benchmark.json).
