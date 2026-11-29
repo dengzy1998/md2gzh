@@ -42,14 +42,24 @@ def atomic_write(path, text):
     data = text.encode("utf-8")  # Validate before creating or replacing anything.
     if destination.is_symlink():
         raise ValueError("output must not be a symlink")
-    if destination.exists() and not destination.is_file():
-        raise ValueError("output must be a regular file")
+    try:
+        existing = destination.lstat()
+    except FileNotFoundError:
+        existing_mode = None
+    else:
+        if not stat.S_ISREG(existing.st_mode):
+            raise ValueError("output must be a regular file")
+        # Retain ordinary access bits without carrying special privilege bits
+        # onto newly generated content.
+        existing_mode = stat.S_IMODE(existing.st_mode) & 0o777
     temporary = None
     try:
         with NamedTemporaryFile(dir=destination.parent, prefix=".md2gzh-", delete=False) as stream:
             temporary = Path(stream.name)
             stream.write(data)
             stream.flush()
+        if existing_mode is not None:
+            os.chmod(temporary, existing_mode)
         os.replace(temporary, destination)
     finally:
         if temporary is not None:

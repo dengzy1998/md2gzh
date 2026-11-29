@@ -190,9 +190,11 @@ File inputs and themes must be regular files; file reads reject FIFOs and
 devices without blocking. UTF-8 BOMs are accepted. Output is staged beside the
 destination and atomically replaced, preserving an existing file on encoding
 or write failure. Output symlinks and nonregular files are rejected; replacing
-a hardlink leaves the other name unchanged. Use trusted output directories and
-parent paths. Raw author HTML remains trusted content as described above;
-these resource checks do not make the formatter an HTML sanitizer.
+a hardlink leaves the other name unchanged. Existing regular files retain their
+ordinary read/write/execute permissions, with special privilege bits cleared.
+Use trusted output directories and parent paths. Raw author HTML remains trusted
+content as described above; these resource checks do not make the formatter an
+HTML sanitizer.
 
 ## Round 4 review
 
@@ -242,3 +244,9 @@ audit limits, and fresh [performance profiles](tools/round10-benchmark.json).
 See [ROUND11_REVIEW.md](ROUND11_REVIEW.md) for UTF-8 and allocation-order
 findings, generated HTML/Unicode/URL regressions, final suite counts, API and
 dependency audit limits, and fresh [performance profiles](tools/round11-benchmark.json).
+
+## Round 12 review
+
+See [ROUND12_REVIEW.md](ROUND12_REVIEW.md) for atomic-output permission
+preservation, exhaustive mode coverage, final test counts, and publication
+gates.
