@@ -1,0 +1,240 @@
+{
+  "headings.md": {
+    "tags": {
+      "h1": [
+        "一级 & 标题",
+        "Setext one"
+      ],
+      "h2": [
+        "Two",
+        "Setext two"
+      ],
+      "h3": [
+        "Three"
+      ],
+      "h4": [
+        "Four"
+      ],
+      "h5": [
+        "Five"
+      ],
+      "h6": [
+        "Six"
+      ]
+    }
+  },
+  "fenced-code.md": {
+    "tags": {
+      "code": [
+        "\tprint(\"<&>\")  \n\n\t# 中😀\n",
+        "``` is literal\n"
+      ],
+      "pre": [
+        "\tprint(\"<&>\")  \n\n\t# 中😀\n",
+        "``` is literal\n"
+      ]
+    }
+  },
+  "indented-code.md": {
+    "tags": {
+      "code": [
+        "<tag>& value\nsecond line\n",
+        "a ` b",
+        "<&>"
+      ]
+    }
+  },
+  "aligned-table.md": {
+    "tags": {
+      "th": [
+        "Left",
+        "Right",
+        "Center"
+      ],
+      "td": [
+        "a|b",
+        "2",
+        "x",
+        "中",
+        "go",
+        "dot"
+      ]
+    },
+    "attributes": {
+      "a": [
+        {
+          "href": "https://example.test/table"
+        }
+      ],
+      "img": [
+        {
+          "src": "img/dot.png",
+          "alt": "dot"
+        }
+      ]
+    }
+  },
+  "reference-links.md": {
+    "attributes": {
+      "a": [
+        {
+          "href": "https://example.test/a?x=1&y=2",
+          "title": "A & B"
+        },
+        {
+          "href": "https://example.test/a?x=1&y=2",
+          "title": "A & B"
+        },
+        {
+          "href": "#part"
+        },
+        {
+          "href": "guide.md"
+        }
+      ]
+    }
+  },
+  "image-references.md": {
+    "tags": {
+      "span": [
+        "A & B",
+        "click"
+      ]
+    },
+    "attributes": {
+      "img": [
+        {
+          "src": "assets/图.png",
+          "alt": "A & B",
+          "title": "图 title"
+        },
+        {
+          "src": "assets/empty.png",
+          "alt": ""
+        },
+        {
+          "src": "assets/click.png",
+          "alt": "click"
+        }
+      ],
+      "a": [
+        {
+          "href": "https://example.test/full"
+        }
+      ]
+    }
+  },
+  "unresolved-references.md": {
+    "tags": {
+      "img": [],
+      "em": [],
+      "p": [
+        "[missing][unknown] and ![missing image][unknown].",
+        "*literal* & 😀 https://example.test/auto."
+      ]
+    },
+    "attributes": {
+      "a": [
+        {
+          "href": "https://example.test/auto"
+        }
+      ]
+    }
+  },
+  "unicode-bom.md": {
+    "tags": {
+      "h1": [
+        "中文 😀"
+      ],
+      "p": [
+        "组合 é / é / 全角Ａ / العربية."
+      ]
+    }
+  },
+  "nested-lists.md": {
+    "tags": {
+      "strong": [
+        "bold"
+      ],
+      "p": [
+        "Quote",
+        "Second paragraph"
+      ]
+    },
+    "attributes": {
+      "ol": [
+        {
+          "start": "3"
+        }
+      ]
+    }
+  },
+  "author-html.md": {
+    "tags": {
+      "style": [],
+      "em": [
+        "HTML"
+      ],
+      "p": [
+        "Raw HTML"
+      ]
+    },
+    "attributes": {
+      "p": [
+        {
+          "title": "A & B"
+        }
+      ]
+    }
+  },
+  "line-breaks.md": {
+    "tags": {
+      "p": [
+        "Soft\nwrap.",
+        "Hard\nbreak.",
+        "strong and emphasis."
+      ],
+      "br": [
+        ""
+      ],
+      "hr": [
+        ""
+      ],
+      "strong": [
+        "strong"
+      ],
+      "em": [
+        "emphasis"
+      ]
+    }
+  },
+  "mixed-article.md": {
+    "tags": {
+      "h1": [
+        "Release notes"
+      ],
+      "h2": [
+        "Next"
+      ],
+      "th": [
+        "Change",
+        "Status"
+      ],
+      "td": [
+        "Code",
+        "Ready"
+      ],
+      "code": [
+        "printf \"done\\n\"\n"
+      ]
+    },
+    "attributes": {
+      "img": [
+        {
+          "src": "./diagram.svg",
+          "alt": "Diagram"
+        }
+      ]
+    }
+  }
+}
