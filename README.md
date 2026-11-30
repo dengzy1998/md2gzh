@@ -146,10 +146,13 @@ md2gzh examples/article.md --theme ink --footnotes --preview -o preview.html
 
 ## 测试 / Testing
 
-<!-- TESTS: 2574 cases -->
+<!-- TESTS: 9815 cases -->
+
+Round 14: **9,815 tests**, adding 2,300 cases to the 7,515-test
+round-13 baseline (**+30.61%**).
 
 ```sh
-python -m pip install markdown pytest
+python -m pip install -e '.[test]'
 python -m pytest --basetemp="$PWD/.pytest-tmp"
 ```
 
@@ -250,3 +253,16 @@ dependency audit limits, and fresh [performance profiles](tools/round11-benchmar
 See [ROUND12_REVIEW.md](ROUND12_REVIEW.md) for atomic-output permission
 preservation, exhaustive mode coverage, final test counts, and publication
 gates.
+
+## Round 13 review
+
+See [ROUND13_REVIEW.md](ROUND13_REVIEW.md) for bounded regular-file reads,
+Unicode theme and preview probes, API compatibility, fresh performance profiles
+and dependency-audit limits.
+
+## Round 14 review
+
+See [REVIEW-ROUND14.md](REVIEW-ROUND14.md) for incremental HTML/entity probes,
+mixed link graphs, fenced-code
+whitespace checks, exact output budgets, API compatibility, local dependency
+review and fresh performance profiles.

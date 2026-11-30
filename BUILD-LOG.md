@@ -1,5 +1,28 @@
 # Build log
 
+## Round 14 — backlog 255, resume #3
+
+- Full suite: **7,515 → 9,815 passed** (+30.61%), zero failures/errors/skips.
+- Fresh review, fixes, test coverage, profiles, README checks and limitations:
+  [REVIEW-ROUND14.md](REVIEW-ROUND14.md).
+- Inherited round-13 source/tests/evidence retained; signatures unchanged and `pip check` clean.
+- Publication: pending: final scan and local commits before conditional retry. Final secret scan covers candidate trees and reachable history.
+
+## 2026-11-30 — backlog item 239, OSS trio round 13
+
+- Fixed an oversized single-read allocation in `safeio.read_bytes`; reads are
+  capped at 64 KiB and retain the post-stat growth/size guard.
+- Added 2,100 generated regression cases (+38.78% over round 12); the full
+  project-venv suite passed **7,515 tests**. Details are in
+  [ROUND13_REVIEW.md](ROUND13_REVIEW.md).
+- Public API signatures are unchanged; `pip check` passed. The installed
+  Markdown release meets the reviewed advisory's fixed-version boundary;
+  direct PyPI API access was blocked.
+- Performance profiles, offline audit evidence, and the review are in
+  `tools/round13-*` and [ROUND13_REVIEW.md](ROUND13_REVIEW.md).
+- Offline candidate and reachable-history secret scans were clean.
+- Work remains local; no push, publication, deployment, or submission.
+
 ## 2026-11-27 — backlog item 54, OSS trio round 5
 
 Resumed and retained the previous session's partial work; reviewed the diffs,

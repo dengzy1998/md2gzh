@@ -1,0 +1,37 @@
+{
+  "session": "round 14 resume #3 / backlog 255",
+  "baseline_tests": 7515,
+  "added_tests": 2300,
+  "final_tests": 9815,
+  "growth_percent": 30.6055,
+  "full_suite": {
+    "exit_code": 0,
+    "passed": 9815,
+    "summary": "9815 passed in 193.31s (0:03:13)",
+    "log": "md2gzh-resume3-full.log"
+  },
+  "command": "../.venv-tools/bin/pytest -q --basetemp=\"$PWD/.pytest-tmp-round14/resume3-full\"",
+  "python": "3.12.3",
+  "inherited_round13_files_byte_identical": [
+    "src/md2gzh/safeio.py",
+    "ROUND13_REVIEW.md",
+    "tests/test_round13.py",
+    "tools/round13-audit.json",
+    "tools/round13-benchmark.json"
+  ],
+  "api_unchanged_entries": 34,
+  "readme_checks": {
+    "shell_usage_examples": 10,
+    "python_examples": 1,
+    "scope": "offline usage examples with generated local fixtures; shared Python -m equivalent of console commands; installation/network and pytest blocks excluded"
+  },
+  "publication": {
+    "attempted": false,
+    "status": "pending: final scan and local commits before conditional retry"
+  },
+  "limitations": [
+    "Only Python 3.12/shared installed dependencies tested; minimum Python/dependency matrix and isolated wheel build not performed.",
+    "Fresh public PyPI/GitHub API reads denied by sandbox network restrictions; no fresh upstream advisory claim.",
+    "Descriptive benchmarks run alongside suites; timings are not CPU-isolated and tracemalloc excludes native allocations."
+  ]
+}
