@@ -146,10 +146,10 @@ md2gzh examples/article.md --theme ink --footnotes --preview -o preview.html
 
 ## 测试 / Testing
 
-<!-- TESTS: 9815 cases -->
+<!-- TESTS: 12815 cases -->
 
-Round 14: **9,815 tests**, adding 2,300 cases to the 7,515-test
-round-13 baseline (**+30.61%**).
+Round 15: **12,815 tests**, adding 3,000 cases to the 9,815-test
+round-14 baseline (**+30.57%**).
 
 ```sh
 python -m pip install -e '.[test]'
@@ -266,3 +266,14 @@ See [REVIEW-ROUND14.md](REVIEW-ROUND14.md) for incremental HTML/entity probes,
 mixed link graphs, fenced-code
 whitespace checks, exact output budgets, API compatibility, local dependency
 review and fresh performance profiles.
+
+## Round 15 review
+
+See [REVIEW-ROUND15.md](REVIEW-ROUND15.md) for fresh seeded malformed-input
+and Unicode checks, independent expected-result tests, API stability, large-input
+profiles, local dependency audit limits, and final verification results.
+
+For malformed author HTML, cleanup follows the standard-library parser’s
+fragment rules rather than a browser’s DOM repair algorithm. Unicode combining
+marks, bidi controls, variation sequences and private-use text are not normalized.
+Inline styles remain author-controlled; inspect pasted output in your editor.

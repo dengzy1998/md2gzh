@@ -1,0 +1,55 @@
+{
+  "session": "round 15 / backlog 277 / resume #2",
+  "baseline_commit": "06083ed014bde4c961349cd0d564add8eeba48a5",
+  "baseline_tests": 9815,
+  "added_tests": 3000,
+  "final_tests": 12815,
+  "growth_percent": 30.5655,
+  "full_suite": {
+    "exit_code": 0,
+    "passed": 12815,
+    "summary": "12815 passed in 98.71s (0:01:38)",
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "command": "./.venv/bin/python -m pytest -q",
+  "log": ".round15-evidence/md2gzh-resume-initial.log",
+  "test_round15_sha256": "6bf10eaf9f1e1db6719ed255e6e753cf6f8213fd5024208b9ba49f2dbf85cd78",
+  "production_source_byte_identical_to_round14": true,
+  "source_hashes": {
+    "src/md2gzh/__init__.py": "4db03f78dd6a1b758733b651a4b59016a9ef51fcaae31dc316824ff95ca17d22",
+    "src/md2gzh/__main__.py": "ad7dd598a13cb5e4445614dfe18938ff0ede36f8fd15545c6b605e43bffe76d5",
+    "src/md2gzh/cli.py": "697eb68c189aac0ab4476caaa07ad2676c6a49e39fba54eb1faea849a24ed374",
+    "src/md2gzh/dom.py": "8b43dbf3edd2406a9c5883a1485da5c4ad56e07dc20de4ea0c44ba3b40941484",
+    "src/md2gzh/engine.py": "588ebb8c07e3d8cf383202d3843865ed4704e1e7153456d0601d8d42dc5b3841",
+    "src/md2gzh/footnotes.py": "f630e6e90747af73f4c11b90ffa25a2c4b91ea20cca606941ae15da5c6281a21",
+    "src/md2gzh/safeio.py": "b766432c496f23c93112003abfad396e4bc0914b1be68fedf1617afe476cfc10",
+    "src/md2gzh/themes.py": "705e34252220919cb3c63179d253b55160559ad336db858900618233bfe443ae",
+    "src/md2gzh/transform.py": "53b8cb7ec36c5a390ac28a8fa7b6cdb78af59751eea59ed03b5c1f7063607a73"
+  },
+  "api_unchanged_entries": 34,
+  "readme_checks": {
+    "shell_usage_examples": 10,
+    "python_examples": 1,
+    "scope": "offline usage examples with generated local fixtures; project venv Python -m equivalent of console commands; installation/network and pytest blocks excluded"
+  },
+  "fresh_resume_probes": {
+    "seed_base": "0x152277",
+    "unexpected_exceptions": [],
+    "cases": {
+      "malformed_html_and_markdown": 2500
+    },
+    "scope": "Fresh resume probes using local source and synthetic fonts only; no network, no production fixtures downloaded.",
+    "harness": ".round15-evidence/resume_review.py (workspace)",
+    "harness_sha256": "6a965045b358649583c83247557bc6155e5c9735eed3438670df29923f6b830d",
+    "reproduction": "Run .venv-tools/bin/python .round15-evidence/resume_review.py from the OSS trio workspace. Each seed uses random.Random(0x152277 + seed); see harness for full token corpus and mutations."
+  },
+  "limitations": [
+    "Only the installed Python and dependency set exercised; Python 3.9 and minimum dependency matrix not run.",
+    "No isolated builds or network/package installation.",
+    "Dependency freshness and new upstream advisories not assessed under local-only scope.",
+    "Benchmarks are descriptive, not CPU-isolated; tracemalloc excludes native allocations."
+  ],
+  "publication_gate": "All three complete suites green; complete candidate-tree and reachable-history secret scan clean; one push attempt per repo after commit, recorded in workspace .round15-evidence/resume-push-results.json."
+}
