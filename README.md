@@ -119,6 +119,9 @@ order; this does not repair malformed HTML to match a browser DOM.
 
 Raw HTML passes through with those formatting cleanups. Existing inline styles are preserved after theme defaults. This is a formatter, not a sanitizer for untrusted HTML: scripts, event handlers, URLs, and other author HTML are not security-filtered. Only convert source you trust. Images must already have usable paths or URLs; local image upload is outside this tool's scope. The destination editor may still alter styles during paste.
 
+Literal STX/ETX control characters in source text remain caller content,
+including in fenced code; they are kept separate from Python-Markdown internals.
+
 The Markdown extensions are `fenced_code`, `tables`, and `sane_lists`. `nl2br` and `attr_list` are disabled: soft line breaks stay within paragraphs, and attribute-list syntax does not create attributes. Explicit Markdown hard breaks still work.
 
 ## Python API
@@ -146,10 +149,12 @@ md2gzh examples/article.md --theme ink --footnotes --preview -o preview.html
 
 ## 测试 / Testing
 
-<!-- TESTS: 12815 cases -->
+<!-- TESTS: 28315 cases -->
 
-Round 15: **12,815 tests**, adding 3,000 cases to the 9,815-test
-round-14 baseline (**+30.57%**).
+Round 18: **28,315 tests**, adding 6,600 cases to the independently
+verified 21,715-test round-17 baseline (**+30.39%**). See
+[the review](REVIEW-ROUND18.md) for CLI composition, resource-boundary and
+publication-failure coverage, validation logs and inherited checkout details.
 
 ```sh
 python -m pip install -e '.[test]'

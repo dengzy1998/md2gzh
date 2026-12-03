@@ -57,3 +57,27 @@ README/API behavior, dependency evidence, profiles and large-input benchmarks.
 - Commit gates: all three suites green, clean candidate-tree/history secret scan
   and whitespace checks. One push attempt per existing origin; actual outcomes
   recorded in the session handoff. No deployments, submissions or installs.
+
+## 2026-12-03 — round 17, item 326, resume #3
+
+- Reused the saved review, tests and successful prior runs; left item 299 untouched.
+- Fixed silent loss of caller STX/ETX code points at the Python-Markdown boundary. Replace caller markers with unused Unicode scalars until conversion finishes, then restore them. Tests cover prose, inline/fenced code, links, forged parser sentinels, occupied private-use ranges and numeric entities, plus exact UTF-8 input budgets. No changes to the separately gated round-16 DOM proposal.
+- Full suite: **12,815 → 21,715 passed (+69.45%)**; 8,900 new round-17 cases.
+- The actual checkout baseline is 12,815, from round 15. The separately validated round-16 proposal (16,660 tests) remains under bisub/round16-handoff and is NOT applied here (item 299). Final coverage also exceeds that reported reference by 30.34%.
+- README usage checks, public API comparison, installed RECORD verification and
+  `pip check` pass. Final candidate/history credential scan is recorded in
+  `tools/round17-secret-scan.json`; audit limits and validation provenance are in
+  [REVIEW-ROUND17.md](REVIEW-ROUND17.md).
+- No commits or public pushes; preserve bisub's separately gated round-16 prerequisites.
+
+## 2026-12-03 — round 18, item 338
+
+- Independent full suites: **21,715 → 28,315 passed (+30.39%)**,
+  adding 6,600 deterministic composition/resource/fault cases.
+- No new production defect reproduced; production and inherited test hashes
+  match the initial working-tree snapshot. Round-16 gate/handoff untouched.
+- Fresh API/dependency integrity checks, `pip check`, large-input profiles and
+  offline README examples accompany [REVIEW-ROUND18.md](REVIEW-ROUND18.md).
+- Exact run summaries and hashes: `tools/round18-validation.json`; full logs:
+  `tools/round18-baseline.log` and `tools/round18-full.log`.
+- Publication outcome is recorded in the review; nothing deployed/submitted.

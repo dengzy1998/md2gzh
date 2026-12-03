@@ -1,0 +1,6 @@
+{
+  "probe": "Python-Markdown caller STX/ETX sentinel preservation",
+  "baseline": "silently strips caller marker code points",
+  "fixed": "preserves prose and fenced-code markers",
+  "reproduced": true
+}

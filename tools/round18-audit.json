@@ -1,0 +1,211 @@
+{
+  "baseline_commit": "aec84eac433f5c346b8f8971973afd72edb295ca",
+  "python": "3.12.3",
+  "api_before": {
+    "src/md2gzh/__init__.py": {},
+    "src/md2gzh/__main__.py": {},
+    "src/md2gzh/cli.py": {
+      "main": "arguments(posonlyargs=[], args=[arg(arg='argv', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Subscript(value=Name(id='Sequence', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=None)]):Name(id='int', ctx=Load())"
+    },
+    "src/md2gzh/dom.py": {
+      "Comment": [],
+      "Comment.text": [
+        "Name(id='str', ctx=Load())",
+        null
+      ],
+      "Element": [],
+      "Element.tag": [
+        "Name(id='str', ctx=Load())",
+        null
+      ],
+      "Element.attrs": [
+        "Subscript(value=Name(id='Dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())], ctx=Load()), ctx=Load())",
+        "Call(func=Name(id='field', ctx=Load()), args=[], keywords=[keyword(arg='default_factory', value=Name(id='dict', ctx=Load()))])"
+      ],
+      "Element.children": [
+        "Subscript(value=Name(id='List', ctx=Load()), slice=Constant(value='Node'), ctx=Load())",
+        "Call(func=Name(id='field', ctx=Load()), args=[], keywords=[keyword(arg='default_factory', value=Name(id='list', ctx=Load()))])"
+      ],
+      "Element.theme_key": [
+        "Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+        "Constant(value=None)"
+      ],
+      "FragmentParser": [
+        "Name(id='HTMLParser', ctx=Load())"
+      ],
+      "FragmentParser.handle_starttag": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='tag', annotation=Name(id='str', ctx=Load())), arg(arg='attrs', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='tuple', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)",
+      "FragmentParser.handle_startendtag": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='tag', annotation=Name(id='str', ctx=Load())), arg(arg='attrs', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='tuple', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)",
+      "FragmentParser.handle_endtag": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='tag', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)",
+      "FragmentParser.handle_data": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='data', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)",
+      "FragmentParser.handle_comment": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='data', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)",
+      "parse_fragment": "arguments(posonlyargs=[], args=[arg(arg='html', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='Element', ctx=Load())",
+      "elements": "arguments(posonlyargs=[], args=[arg(arg='root', annotation=Name(id='Element', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='Iterator', ctx=Load()), slice=Name(id='Element', ctx=Load()), ctx=Load())",
+      "serialize": "arguments(posonlyargs=[], args=[arg(arg='node', annotation=Name(id='Node', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())"
+    },
+    "src/md2gzh/engine.py": {
+      "PreserveFencedWhitespace": [
+        "Name(id='NormalizeWhitespace', ctx=Load())"
+      ],
+      "PreserveFencedWhitespace.run": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='lines', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+      "render_markdown": "arguments(posonlyargs=[], args=[arg(arg='source', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())"
+    },
+    "src/md2gzh/footnotes.py": {
+      "is_external": "arguments(posonlyargs=[], args=[arg(arg='href', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='bool', ctx=Load())",
+      "add_footnotes": "arguments(posonlyargs=[], args=[arg(arg='root', annotation=Name(id='Element', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)"
+    },
+    "src/md2gzh/safeio.py": {
+      "read_bytes": "arguments(posonlyargs=[], args=[arg(arg='path'), arg(arg='limit')], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='MAX_INPUT_BYTES', ctx=Load())]):",
+      "read_stream": "arguments(posonlyargs=[], args=[arg(arg='stream'), arg(arg='limit')], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='MAX_INPUT_BYTES', ctx=Load())]):",
+      "atomic_write": "arguments(posonlyargs=[], args=[arg(arg='path'), arg(arg='text')], kwonlyargs=[], kw_defaults=[], defaults=[]):"
+    },
+    "src/md2gzh/themes.py": {
+      "validate_theme": "arguments(posonlyargs=[], args=[arg(arg='theme', annotation=Name(id='object', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='Dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load())",
+      "get_theme": "arguments(posonlyargs=[], args=[arg(arg='name', annotation=Name(id='str', ctx=Load())), arg(arg='overrides', annotation=Name(id='object', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value='classic'), Constant(value=None)]):Subscript(value=Name(id='Dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load())"
+    },
+    "src/md2gzh/transform.py": {
+      "transform_html": "arguments(posonlyargs=[], args=[arg(arg='html', annotation=Name(id='str', ctx=Load())), arg(arg='theme', annotation=Subscript(value=Name(id='Mapping', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load()))], kwonlyargs=[arg(arg='footnotes', annotation=Name(id='bool', ctx=Load()))], kw_defaults=[Constant(value=False)], defaults=[]):Name(id='str', ctx=Load())",
+      "wrap_preview": "arguments(posonlyargs=[], args=[arg(arg='fragment', annotation=Name(id='str', ctx=Load())), arg(arg='title', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value='md2gzh preview')]):Name(id='str', ctx=Load())",
+      "convert": "arguments(posonlyargs=[], args=[arg(arg='source', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[arg(arg='theme', annotation=Subscript(value=Name(id='Union', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Subscript(value=Name(id='Mapping', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load())], ctx=Load()), ctx=Load())), arg(arg='theme_overrides', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Subscript(value=Name(id='Mapping', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load()), ctx=Load())), arg(arg='footnotes', annotation=Name(id='bool', ctx=Load())), arg(arg='preview', annotation=Name(id='bool', ctx=Load())), arg(arg='title', annotation=Name(id='str', ctx=Load()))], kw_defaults=[Constant(value='classic'), Constant(value=None), Constant(value=False), Constant(value=False), Constant(value='md2gzh preview')], defaults=[]):Name(id='str', ctx=Load())"
+    }
+  },
+  "api_after": {
+    "src/md2gzh/__init__.py": {},
+    "src/md2gzh/__main__.py": {},
+    "src/md2gzh/cli.py": {
+      "main": "arguments(posonlyargs=[], args=[arg(arg='argv', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Subscript(value=Name(id='Sequence', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=None)]):Name(id='int', ctx=Load())"
+    },
+    "src/md2gzh/dom.py": {
+      "Comment": [],
+      "Comment.text": [
+        "Name(id='str', ctx=Load())",
+        null
+      ],
+      "Element": [],
+      "Element.tag": [
+        "Name(id='str', ctx=Load())",
+        null
+      ],
+      "Element.attrs": [
+        "Subscript(value=Name(id='Dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())], ctx=Load()), ctx=Load())",
+        "Call(func=Name(id='field', ctx=Load()), args=[], keywords=[keyword(arg='default_factory', value=Name(id='dict', ctx=Load()))])"
+      ],
+      "Element.children": [
+        "Subscript(value=Name(id='List', ctx=Load()), slice=Constant(value='Node'), ctx=Load())",
+        "Call(func=Name(id='field', ctx=Load()), args=[], keywords=[keyword(arg='default_factory', value=Name(id='list', ctx=Load()))])"
+      ],
+      "Element.theme_key": [
+        "Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+        "Constant(value=None)"
+      ],
+      "FragmentParser": [
+        "Name(id='HTMLParser', ctx=Load())"
+      ],
+      "FragmentParser.handle_starttag": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='tag', annotation=Name(id='str', ctx=Load())), arg(arg='attrs', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='tuple', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)",
+      "FragmentParser.handle_startendtag": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='tag', annotation=Name(id='str', ctx=Load())), arg(arg='attrs', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='tuple', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)",
+      "FragmentParser.handle_endtag": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='tag', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)",
+      "FragmentParser.handle_data": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='data', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)",
+      "FragmentParser.handle_comment": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='data', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)",
+      "parse_fragment": "arguments(posonlyargs=[], args=[arg(arg='html', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='Element', ctx=Load())",
+      "elements": "arguments(posonlyargs=[], args=[arg(arg='root', annotation=Name(id='Element', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='Iterator', ctx=Load()), slice=Name(id='Element', ctx=Load()), ctx=Load())",
+      "serialize": "arguments(posonlyargs=[], args=[arg(arg='node', annotation=Name(id='Node', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())"
+    },
+    "src/md2gzh/engine.py": {
+      "PreserveFencedWhitespace": [
+        "Name(id='NormalizeWhitespace', ctx=Load())"
+      ],
+      "PreserveFencedWhitespace.run": "arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='lines', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+      "render_markdown": "arguments(posonlyargs=[], args=[arg(arg='source', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())"
+    },
+    "src/md2gzh/footnotes.py": {
+      "is_external": "arguments(posonlyargs=[], args=[arg(arg='href', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='bool', ctx=Load())",
+      "add_footnotes": "arguments(posonlyargs=[], args=[arg(arg='root', annotation=Name(id='Element', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)"
+    },
+    "src/md2gzh/safeio.py": {
+      "read_bytes": "arguments(posonlyargs=[], args=[arg(arg='path'), arg(arg='limit')], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='MAX_INPUT_BYTES', ctx=Load())]):",
+      "read_stream": "arguments(posonlyargs=[], args=[arg(arg='stream'), arg(arg='limit')], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='MAX_INPUT_BYTES', ctx=Load())]):",
+      "atomic_write": "arguments(posonlyargs=[], args=[arg(arg='path'), arg(arg='text')], kwonlyargs=[], kw_defaults=[], defaults=[]):"
+    },
+    "src/md2gzh/themes.py": {
+      "validate_theme": "arguments(posonlyargs=[], args=[arg(arg='theme', annotation=Name(id='object', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='Dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load())",
+      "get_theme": "arguments(posonlyargs=[], args=[arg(arg='name', annotation=Name(id='str', ctx=Load())), arg(arg='overrides', annotation=Name(id='object', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value='classic'), Constant(value=None)]):Subscript(value=Name(id='Dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load())"
+    },
+    "src/md2gzh/transform.py": {
+      "transform_html": "arguments(posonlyargs=[], args=[arg(arg='html', annotation=Name(id='str', ctx=Load())), arg(arg='theme', annotation=Subscript(value=Name(id='Mapping', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load()))], kwonlyargs=[arg(arg='footnotes', annotation=Name(id='bool', ctx=Load()))], kw_defaults=[Constant(value=False)], defaults=[]):Name(id='str', ctx=Load())",
+      "wrap_preview": "arguments(posonlyargs=[], args=[arg(arg='fragment', annotation=Name(id='str', ctx=Load())), arg(arg='title', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value='md2gzh preview')]):Name(id='str', ctx=Load())",
+      "convert": "arguments(posonlyargs=[], args=[arg(arg='source', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[arg(arg='theme', annotation=Subscript(value=Name(id='Union', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Subscript(value=Name(id='Mapping', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load())], ctx=Load()), ctx=Load())), arg(arg='theme_overrides', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Subscript(value=Name(id='Mapping', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='str', ctx=Load())], ctx=Load()), ctx=Load()), ctx=Load())), arg(arg='footnotes', annotation=Name(id='bool', ctx=Load())), arg(arg='preview', annotation=Name(id='bool', ctx=Load())), arg(arg='title', annotation=Name(id='str', ctx=Load()))], kw_defaults=[Constant(value='classic'), Constant(value=None), Constant(value=False), Constant(value=False), Constant(value='md2gzh preview')], defaults=[]):Name(id='str', ctx=Load())"
+    }
+  },
+  "signatures_and_dataclass_fields_unchanged": true,
+  "requirements": [
+    {
+      "requirement": "markdown>=3.8.1",
+      "installed": "3.11.4",
+      "satisfies": true
+    }
+  ],
+  "build_system": {
+    "requires": [
+      "setuptools>=61"
+    ],
+    "build-backend": "setuptools.build_meta"
+  },
+  "installed": {
+    "pytest": {
+      "version": "9.2.0",
+      "record_hashes_verified": 91,
+      "missing": [],
+      "mismatched": [],
+      "unhashed": 83,
+      "direct_url_present": false,
+      "editable": false
+    },
+    "fonttools": {
+      "version": "4.69.1",
+      "record_hashes_verified": 384,
+      "missing": [],
+      "mismatched": [],
+      "unhashed": 361,
+      "direct_url_present": false,
+      "editable": false
+    },
+    "Brotli": {
+      "version": "1.2.1",
+      "record_hashes_verified": 8,
+      "missing": [],
+      "mismatched": [],
+      "unhashed": 2,
+      "direct_url_present": false,
+      "editable": false
+    },
+    "Markdown": {
+      "version": "3.11.4",
+      "record_hashes_verified": 40,
+      "missing": [],
+      "mismatched": [],
+      "unhashed": 34,
+      "direct_url_present": false,
+      "editable": false
+    },
+    "opencc-python-reimplemented": {
+      "version": "0.1.7",
+      "record_hashes_verified": 35,
+      "missing": [],
+      "mismatched": [],
+      "unhashed": 4,
+      "direct_url_present": false,
+      "editable": false
+    }
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "output": "No broken requirements found."
+  },
+  "supply_chain": {
+    "runtime_dynamic_downloads": false,
+    "user_selected_extensions": false,
+    "dependency_declarations_changed": false,
+    "build_backend": "setuptools.build_meta",
+    "policy": "No dependency installs, remote font/assets, plugin loading or shell execution introduced. PyPI floors and setuptools build requirement remain unpinned; reproducible lockfiles are not provided."
+  },
+  "scope": "Offline installed environment: RECORD integrity is relative to local metadata, not independent provenance. No upstream advisory freshness, wheel signature verification, minimum-version matrix or isolated build."
+}

@@ -1,0 +1,53 @@
+{
+  "baseline": {
+    "passed": 21715,
+    "summary": "21715 passed in 135.35s (0:02:15)",
+    "log": "tools/round18-baseline.log",
+    "log_sha256": "5791aef75dfec71d4f4bc5ec06d9651542d896005c48a054c2fe617a0b6c4f59"
+  },
+  "full": {
+    "passed": 28315,
+    "summary": "28315 passed in 296.47s (0:04:56)",
+    "log": "tools/round18-full.log",
+    "log_sha256": "8a7f6753b638a8af8516f2f00929f138b9dd408d558fb44df85ff980a2594023"
+  },
+  "added": 6600,
+  "percentage_growth": 30.393737048123416,
+  "initial_source_and_tests_unchanged": true,
+  "new_tests": "tests/test_round18.py",
+  "new_test_sha256": "48162c523eb290eeb9613c96182a34aedc2f5d63df2434d67960f0279f4d185a",
+  "source_test_sha256": {
+    "src/md2gzh/__init__.py": "4db03f78dd6a1b758733b651a4b59016a9ef51fcaae31dc316824ff95ca17d22",
+    "src/md2gzh/__main__.py": "ad7dd598a13cb5e4445614dfe18938ff0ede36f8fd15545c6b605e43bffe76d5",
+    "src/md2gzh/cli.py": "697eb68c189aac0ab4476caaa07ad2676c6a49e39fba54eb1faea849a24ed374",
+    "src/md2gzh/dom.py": "8b43dbf3edd2406a9c5883a1485da5c4ad56e07dc20de4ea0c44ba3b40941484",
+    "src/md2gzh/engine.py": "efd86a41fbe653f206214b680a71e8002336ce8eda9054b4abd25b10f9cefefa",
+    "src/md2gzh/footnotes.py": "f630e6e90747af73f4c11b90ffa25a2c4b91ea20cca606941ae15da5c6281a21",
+    "src/md2gzh/safeio.py": "b766432c496f23c93112003abfad396e4bc0914b1be68fedf1617afe476cfc10",
+    "src/md2gzh/themes.py": "705e34252220919cb3c63179d253b55160559ad336db858900618233bfe443ae",
+    "src/md2gzh/transform.py": "53b8cb7ec36c5a390ac28a8fa7b6cdb78af59751eea59ed03b5c1f7063607a73",
+    "tests/conftest.py": "8a5dd118f08d7a3fa5cc5e795ce5efa90c83ad82a47c579d8651d359bbd6f7b1",
+    "tests/test_cli.py": "df4156730c10ee369c921746d4ad3e9c77b1e409eb488959c20a783ba24543d9",
+    "tests/test_content.py": "5c09bfd11365e57e9cad60d5c92c2251d3ae22d7587381719d7190eff15ab3b5",
+    "tests/test_footnotes.py": "6e433c68dc84c477de1800442eb7570792562b6b8aec42bf9ac6a6e8655bcfb6",
+    "tests/test_reliability.py": "5c28bb2ab17afa230b5a4c1bec8bfd8be73d6d88c6daf305fea394e224469c74",
+    "tests/test_round10.py": "71f962c14ca76fcf77b7ee4e2c3d79ef896dde368ff78d0f4147c872847602e2",
+    "tests/test_round11.py": "5a3c9fd785c27cbfaf287c5e1d209f3a5b790f577396e49fe6453ebea8975f1f",
+    "tests/test_round12.py": "938e5073ad14da015bbceff8c7d23f67a75257d65854afa0db96c1a89dc538e9",
+    "tests/test_round13.py": "8db8b8d2364abed0ee483817b4ea8f64e89dc35990b709f569f028c3db7807c7",
+    "tests/test_round14.py": "6b15ff6b23661cbec64769431ac5e5a8e3360d318bb9736fa9f69da6c7848424",
+    "tests/test_round15.py": "6bf10eaf9f1e1db6719ed255e6e753cf6f8213fd5024208b9ba49f2dbf85cd78",
+    "tests/test_round17.py": "a717f1556435ac1ac6412a36170519e0ff64dde765f6de79b04077e2b1708ae2",
+    "tests/test_round18.py": "48162c523eb290eeb9613c96182a34aedc2f5d63df2434d67960f0279f4d185a",
+    "tests/test_round5.py": "c0dd5a81c8b9a946c1c84010027b6af74d4b21abbcdd8a9d961c28695a4f9c96",
+    "tests/test_round6.py": "8bc08d00b62ec7580e8b7cb5bd1248a26b44eb314715f25df78efa5f987ca197",
+    "tests/test_round7.py": "4fc10b3905b9bec574cd37e6ca43db0f563e7e3cb28ad1e6aa7d105364dff86b",
+    "tests/test_round8.py": "f944420451f3e11d365e62c01df2ac55cdf22f4b0a47785dd635bc0c5cc9c905",
+    "tests/test_round9.py": "0426d37ab650529ad469a3ef4aabe65c4b7feee1c4efd894c1b42335ba4db0f8",
+    "tests/test_security.py": "6401f445c61553f908e7f79a07421f38cdf0d6c82a25dcc965385310042d77a8",
+    "tests/test_styling.py": "4b7bdc697a89fa8b88ba2562404887a3be15b806f4fdcd9a98a36b22f7f6b04a",
+    "tests/test_themes.py": "65fda856f914fd7220c97025b471b5911ecc5df4187e132e42d63d8d79c7e33b"
+  },
+  "command": ".venv/bin/python -m pytest -q --basetemp=\"$PWD/.round18-tmp/full\"",
+  "scope": "Current working tree including inherited uncommitted prerequisites; round-16 gate untouched"
+}

@@ -1,6 +1,7 @@
 """Python-Markdown configuration with verbatim fenced-code whitespace."""
 
 import re
+from itertools import chain
 from typing import List
 
 from markdown import Markdown, util
@@ -10,6 +11,39 @@ from markdown.preprocessors import NormalizeWhitespace
 from .safeio import MAX_INPUT_BYTES
 
 MAX_INLINE_MARKERS = 4096
+_PARSER_MARKERS = (util.STX, util.ETX)
+
+
+def _protect_parser_markers(source: str):
+    """Temporarily replace source marker code points with unused scalars.
+
+    Python-Markdown uses STX and ETX internally. Passing those characters
+    through its whitespace preprocessor as caller text would make them look
+    like parser sentinels, so keep them distinct until conversion finishes.
+    """
+    if not any(marker in source for marker in _PARSER_MARKERS):
+        return source, ()
+
+    occupied = bytearray(0x110000)
+    for char in source:
+        occupied[ord(char)] = 1
+
+    replacements = []
+    candidates = chain(
+        range(0xF0000, 0x100000),
+        range(0x100000, 0x110000),
+        range(0xE000, 0xF900),
+        range(0x80, 0xD800),
+    )
+    for marker in _PARSER_MARKERS:
+        placeholder = next((chr(codepoint) for codepoint in candidates
+                            if not occupied[codepoint]), None)
+        if placeholder is None:
+            raise ValueError("Markdown contains no available placeholder character")
+        occupied[ord(placeholder)] = 1
+        replacements.append((placeholder, marker))
+        source = source.replace(marker, placeholder)
+    return source, tuple(replacements)
 
 
 class PreserveFencedWhitespace(NormalizeWhitespace):
@@ -54,12 +88,16 @@ def render_markdown(source: str) -> str:
                                  "Markdown must contain valid UTF-8 text") from exc
     if encoded_size > MAX_INPUT_BYTES:
         raise ValueError("Markdown exceeds size limit")
+    source, replacements = _protect_parser_markers(source)
     source = source.lstrip("\ufeff")
     converter = Markdown(extensions=["fenced_code", "tables", "sane_lists"])
     converter.preprocessors.register(
         PreserveFencedWhitespace(converter), "normalize_whitespace", 30,
     )
     try:
-        return converter.convert(source)
+        rendered = converter.convert(source)
+        for placeholder, marker in replacements:
+            rendered = rendered.replace(placeholder, marker)
+        return rendered
     except RecursionError as exc:
         raise ValueError("Markdown nesting exceeds limit") from exc

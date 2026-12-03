@@ -1,0 +1,57 @@
+{
+  "python": "3.12.3",
+  "results": [
+    {
+      "workload": "Markdown paragraphs",
+      "size": 2000,
+      "seconds": [
+        0.6140949099999489,
+        0.689581841999825,
+        1.1010751690000689
+      ],
+      "median_seconds": 0.689581841999825,
+      "python_peak_bytes": 5039163,
+      "result_size": 254183,
+      "profile": "         1265301 function calls (1207301 primitive calls) in 3.224 seconds\n\n   Ordered by: cumulative time\n   List reduced from 246 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    3.310    3.310 benchmark.py:46(<lambda>)\n        1    0.002    0.002    3.310    3.310 transform.py:105(convert)\n        1    0.000    0.000    2.413    2.413 engine.py:79(render_markdown)\n        1    0.000    0.000    2.411    2.411 core.py:328(convert)\n        1    0.079    0.079    1.921    1.921 treeprocessors.py:348(run)\n4000/2000    0.047    0.000    1.562    0.001 treeprocessors.py:120(__handleInline)\n    30000    0.352    0.000    1.236    0.000 treeprocessors.py:253(__applyPattern)\n        1    0.000    0.000    0.896    0.896 transform.py:45(transform_html)\n\n\n"
+    },
+    {
+      "workload": "deduplicated link endnotes",
+      "size": 2000,
+      "seconds": [
+        0.8823648300003697,
+        1.079984166000031,
+        0.9357493289999184
+      ],
+      "median_seconds": 0.9357493289999184,
+      "python_peak_bytes": 5350174,
+      "result_size": 298503,
+      "profile": "         1607518 function calls (1531479 primitive calls) in 3.318 seconds\n\n   Ordered by: cumulative time\n   List reduced from 246 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    3.369    3.369 benchmark.py:48(<lambda>)\n        1    0.067    0.067    3.369    3.369 transform.py:105(convert)\n        1    0.000    0.000    1.796    1.796 engine.py:79(render_markdown)\n        1    0.000    0.000    1.794    1.794 core.py:328(convert)\n        1    0.000    0.000    1.506    1.506 transform.py:45(transform_html)\n        1    0.075    0.075    1.379    1.379 treeprocessors.py:348(run)\n4000/2000    0.160    0.000    1.147    0.001 treeprocessors.py:120(__handleInline)\n50000/30000    0.186    0.000    1.014    0.000 treeprocessors.py:253(__applyPattern)\n\n\n"
+    },
+    {
+      "workload": "Markdown paragraphs",
+      "size": 4000,
+      "seconds": [
+        2.631751935000466,
+        2.081517506000637,
+        2.5881359049999446
+      ],
+      "median_seconds": 2.5881359049999446,
+      "python_peak_bytes": 10080309,
+      "result_size": 508183,
+      "profile": "         2529301 function calls (2413301 primitive calls) in 7.993 seconds\n\n   Ordered by: cumulative time\n   List reduced from 246 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    8.312    8.312 benchmark.py:46(<lambda>)\n        1    0.005    0.005    8.312    8.312 transform.py:105(convert)\n        1    0.000    0.000    6.130    6.130 engine.py:79(render_markdown)\n        1    0.000    0.000    6.129    6.129 core.py:328(convert)\n        1    0.276    0.276    4.487    4.487 treeprocessors.py:348(run)\n8000/4000    0.444    0.000    3.534    0.001 treeprocessors.py:120(__handleInline)\n    60000    0.750    0.000    2.528    0.000 treeprocessors.py:253(__applyPattern)\n        1    0.000    0.000    2.177    2.177 transform.py:45(transform_html)\n\n\n"
+    },
+    {
+      "workload": "deduplicated link endnotes",
+      "size": 4000,
+      "seconds": [
+        2.058409643000232,
+        2.700379519999842,
+        3.6173932359997707
+      ],
+      "median_seconds": 2.700379519999842,
+      "python_peak_bytes": 10522163,
+      "result_size": 596503,
+      "profile": "         3213518 function calls (3061479 primitive calls) in 7.868 seconds\n\n   Ordered by: cumulative time\n   List reduced from 246 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    8.111    8.111 benchmark.py:48(<lambda>)\n        1    0.007    0.007    8.111    8.111 transform.py:105(convert)\n        1    0.000    0.000    6.003    6.003 engine.py:79(render_markdown)\n        1    0.001    0.001    6.002    6.002 core.py:328(convert)\n        1    0.211    0.211    5.117    5.117 treeprocessors.py:348(run)\n8000/4000    0.270    0.000    4.171    0.001 treeprocessors.py:120(__handleInline)\n100000/60000    0.964    0.000    3.643    0.000 treeprocessors.py:253(__applyPattern)\n        1    0.000    0.000    2.102    2.102 transform.py:45(transform_html)\n\n\n"
+    }
+  ]
+}
