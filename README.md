@@ -149,16 +149,17 @@ md2gzh examples/article.md --theme ink --footnotes --preview -o preview.html
 
 ## 测试 / Testing
 
-<!-- TESTS: 28315 cases -->
+<!-- TESTS: 36810 cases -->
 
-Round 18: **28,315 tests**, adding 6,600 cases to the independently
-verified 21,715-test round-17 baseline (**+30.39%**). See
-[the review](REVIEW-ROUND18.md) for CLI composition, resource-boundary and
-publication-failure coverage, validation logs and inherited checkout details.
+Round 19: **36,810 tests**, adding 8,495 seeded malformed Markdown/HTML,
+Unicode marker, theme, preview, and link cases to round 18 (**+30.00%**).
+The review also raises the build-system floor to patched setuptools releases;
+see [REVIEW-ROUND19.md](REVIEW-ROUND19.md) for advisory scope and limitations.
 
 ```sh
 python -m pip install -e '.[test]'
-python -m pytest --basetemp="$PWD/.pytest-tmp"
+mkdir -p .pytest-tmp/round19
+python -m pytest -q --basetemp="$PWD/.pytest-tmp/round19/full"
 ```
 
 Tests run from the repository root without installing md2gzh; `tests/conftest.py` adds `src` to the Python path. The suite checks every required element in all three themes, fragment guarantees, raw HTML, URL numbering and deduplication, image captions, escaped code and whitespace, Unicode, previews, theme validation, file errors, the CLI entry point, and seeded malformed HTML/Unicode inputs. Round-6 cases add trimmed endnote URLs and clear `ValueError` handling for invalid UTF-8 theme text. Round-7 cases add seeded Markdown/HTML edge inputs and preview title UTF-8/output-size regressions. Python-Markdown is the only runtime dependency and is declared with a compatible minimum version; build environments should resolve and review current versions before packaging.

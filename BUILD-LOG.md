@@ -81,3 +81,15 @@ README/API behavior, dependency evidence, profiles and large-input benchmarks.
 - Exact run summaries and hashes: `tools/round18-validation.json`; full logs:
   `tools/round18-baseline.log` and `tools/round18-full.log`.
 - Publication outcome is recorded in the review; nothing deployed/submitted.
+
+## 2026-12-03 — round 19
+
+- Seeded malformed Markdown/HTML, Unicode marker, theme, preview, and link
+  probes reproduced no new runtime defect; 8,495 cases added.
+- Full suite: **28,315 → 36,810 passed** (+30.00%), no failures/errors/skips.
+- Raised the setuptools build floor with Python-version markers. Markdown's
+  existing 3.8.1 floor covers the reviewed malformed-HTML advisory. The Python
+  3.9/macOS setuptools release gap is disclosed in
+  [REVIEW-ROUND19.md](REVIEW-ROUND19.md).
+- README now documents the current full-suite count and project-local
+  `.pytest-tmp/round19` basetemp.
