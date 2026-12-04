@@ -1,0 +1,10 @@
+{
+  "seed": 20,
+  "inputs": 20000,
+  "readers": [
+    "md2gzh.dom.parse_fragment"
+  ],
+  "expected_rejections": 13355,
+  "unexpected_exceptions": 0,
+  "script_sha256": "28b4cad4a230b6d01c6bd47f115b2061cdeb55a36395eafcd98e6281d9b1d4b6"
+}
