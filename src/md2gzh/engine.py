@@ -11,6 +11,8 @@ from markdown.preprocessors import NormalizeWhitespace
 from .safeio import MAX_INPUT_BYTES
 
 MAX_INLINE_MARKERS = 4096
+MAX_BRACKET_MARKERS = 512
+MAX_BRACKET_SCAN_WORK = 8_000_000
 _PARSER_MARKERS = (util.STX, util.ETX)
 
 
@@ -62,7 +64,12 @@ class PreserveFencedWhitespace(NormalizeWhitespace):
             # Inline substitutions repeatedly copy their containing block.
             # Bound formatting density outside fenced code, not code contents.
             for block in re.split(r"\n[ \t]*\n", text):
-                if sum(char in "\\`*_[]!<" for char in block) > MAX_INLINE_MARKERS:
+                bracket_count = sum(char in "[]" for char in block)
+                marker_count = sum(char in "\\`*_[]!<" for char in block)
+                if (bracket_count > MAX_BRACKET_MARKERS
+                        or (bracket_count > 1
+                            and bracket_count * len(block) > MAX_BRACKET_SCAN_WORK)
+                        or marker_count > MAX_INLINE_MARKERS):
                     raise ValueError("Markdown inline complexity exceeds limit")
             return re.sub(r"(?<=\n) +\n", "\n", text.expandtabs(self.md.tab_length))
 

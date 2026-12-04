@@ -14,7 +14,7 @@ Pasting often breaks formatting, basic features in plugin-based editors can sit 
 
 ## 安装 / Install
 
-需要 Python 3.9 或更新版本。唯一运行时依赖是 [Python-Markdown](https://python-markdown.github.io/) 3.8.1 或更新版本。
+需要 Python 3.9 或更新版本。唯一运行时依赖是 [Python-Markdown](https://python-markdown.github.io/)。Python 3.11+ 使用 3.11.4+；Python 3.10 使用 3.10.3+，Python 3.9 使用 3.9.x。单段落超过 512 个方括号，或方括号扫描估算超过预算时，会在转换前拒绝。
 
 ```sh
 pip install md2gzh
@@ -62,7 +62,7 @@ md2gzh --help
 
 `--preview` 生成完整页面，含 doctype、UTF-8 声明、viewport 和最大宽度 375px 的容器。它仅用于本地预览，不会启动浏览器或服务器。默认生成带一个外层 `<section>` 的 HTML 片段。
 
-Input and output files use UTF-8. `--stdout` and `-o` are mutually exclusive. Operational errors print `md2gzh: <message>` to stderr and exit 1; invalid command syntax exits 2. The input file cannot be used as its own output. The declared Markdown minimum is 3.8.1 to include the upstream malformed-HTML exception fix.
+Input and output files use UTF-8. `--stdout` and `-o` are mutually exclusive. Operational errors print `md2gzh: <message>` to stderr and exit 1; invalid command syntax exits 2. The input file cannot be used as its own output. Python 3.11+ uses Markdown 3.11.4+; Python 3.10 and 3.9 use their compatible upstream lines. On all runtimes, paragraphs exceeding 512 square brackets or the bracket-scan work budget are rejected before conversion to bound malformed-input parsing work.
 
 ## 主题 / Themes
 
@@ -149,7 +149,12 @@ md2gzh examples/article.md --theme ink --footnotes --preview -o preview.html
 
 ## 测试 / Testing
 
-<!-- TESTS: 62209 cases -->
+<!-- TESTS: 80873 cases -->
+
+Round 22: **80,873 tests**, adding 18,662 seeded malformed markup, Unicode
+DOM, parser-marker, and deterministic conversion cases plus two fixed
+complexity regressions to round 21 (**+30.00%**). See [REVIEW-ROUND22.md](REVIEW-ROUND22.md) for adversarial
+findings and dependency review.
 
 Round 21: **62,209 tests**, adding 14,356 seeded malformed Markdown, DOM,
 Unicode, theme-ownership, parser-marker, and preview-title cases to round 20
@@ -170,11 +175,11 @@ see [REVIEW-ROUND19.md](REVIEW-ROUND19.md) for advisory scope and limitations.
 ```sh
 python -m venv .venv
 .venv/bin/python -m pip install -e '.[test]'
-mkdir -p .pytest-tmp/round21
-.venv/bin/python -m pytest -q --basetemp="$PWD/.pytest-tmp/round21/full"
+mkdir -p .pytest-tmp/round22
+.venv/bin/python -m pytest -q --basetemp="$PWD/.pytest-tmp/round22/full"
 ```
 
-Tests run from the repository root without installing md2gzh; `tests/conftest.py` adds `src` to the Python path. The suite checks every required element in all three themes, fragment guarantees, raw HTML, URL numbering and deduplication, image captions, escaped code and whitespace, Unicode, previews, theme validation, file errors, the CLI entry point, and seeded malformed HTML/Unicode inputs. Round-6 cases add trimmed endnote URLs and clear `ValueError` handling for invalid UTF-8 theme text. Round-7 cases add seeded Markdown/HTML edge inputs and preview title UTF-8/output-size regressions. Python-Markdown is the only runtime dependency and is declared with a compatible minimum version; build environments should resolve and review current versions before packaging.
+Tests run from the repository root without installing md2gzh; `tests/conftest.py` adds `src` to the Python path. The suite checks every required element in all three themes, fragment guarantees, raw HTML, URL numbering and deduplication, image captions, escaped code and whitespace, Unicode, previews, theme validation, file errors, the CLI entry point, and seeded malformed HTML/Unicode inputs. Round-6 cases add trimmed endnote URLs and clear `ValueError` handling for invalid UTF-8 theme text. Round-7 cases add seeded Markdown/HTML edge inputs and preview title UTF-8/output-size regressions. Python-Markdown is the only runtime dependency. Python 3.11+ uses 3.11.4+, which fixes the repeated unclosed-square-bracket case tracked as CVE-2019-25781; supported Python 3.9 and 3.10 use compatible older lines; all runtimes reject paragraphs exceeding 512 square brackets or the bracket-scan work budget before parsing.
 
 ## 路线图 / Roadmap
 

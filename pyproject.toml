@@ -22,7 +22,11 @@ classifiers = [
     "Topic :: Text Processing :: Markup :: HTML",
     "Topic :: Text Processing :: Markup :: Markdown",
 ]
-dependencies = ["markdown>=3.8.1"]
+dependencies = [
+    "markdown>=3.11.4; python_version >= '3.11'",
+    "markdown>=3.10.3,<3.11; python_version >= '3.10' and python_version < '3.11'",
+    "markdown>=3.9,<3.10; python_version < '3.10'",
+]
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
