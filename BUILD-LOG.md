@@ -1,5 +1,15 @@
 # Build log
 
+## 2026-12-04 — round 21
+
+- Added 14,356 deterministic malformed-Markdown, Unicode, DOM, theme, parser
+  marker, and preview cases; full suite: **62,209 passed, 0 failed** (+30.00%) in 277.66s.
+- No new production-code defect reproduced. The setuptools normalization
+  advisory applies to manifest exclusion directives; `MANIFEST.in` here uses
+  only positive includes and no `prune` or exclude rules.
+- Full-suite and dependency evidence is in [REVIEW-ROUND21.md](REVIEW-ROUND21.md).
+- Commit and push outcomes are gated on full-suite and secret-scan results.
+
 ## Round 14 — backlog 255, resume #3
 
 - Full suite: **7,515 → 9,815 passed** (+30.61%), zero failures/errors/skips.

@@ -149,7 +149,12 @@ md2gzh examples/article.md --theme ink --footnotes --preview -o preview.html
 
 ## 测试 / Testing
 
-<!-- TESTS: 47853 cases -->
+<!-- TESTS: 62209 cases -->
+
+Round 21: **62,209 tests**, adding 14,356 seeded malformed Markdown, DOM,
+Unicode, theme-ownership, parser-marker, and preview-title cases to round 20
+(**+30.00%**). See [REVIEW-ROUND21.md](REVIEW-ROUND21.md) for findings,
+dependency review, and validation scope.
 
 Round 20: **47,853 tests**, adding 11,043 deterministic malformed-input,
 Unicode and contract cases to the 36,810-case round-19 baseline
@@ -163,9 +168,10 @@ The review also raises the build-system floor to patched setuptools releases;
 see [REVIEW-ROUND19.md](REVIEW-ROUND19.md) for advisory scope and limitations.
 
 ```sh
-python -m pip install -e '.[test]'
-mkdir -p .pytest-tmp/round20
-python -m pytest -q --basetemp="$PWD/.pytest-tmp/round20/full"
+python -m venv .venv
+.venv/bin/python -m pip install -e '.[test]'
+mkdir -p .pytest-tmp/round21
+.venv/bin/python -m pytest -q --basetemp="$PWD/.pytest-tmp/round21/full"
 ```
 
 Tests run from the repository root without installing md2gzh; `tests/conftest.py` adds `src` to the Python path. The suite checks every required element in all three themes, fragment guarantees, raw HTML, URL numbering and deduplication, image captions, escaped code and whitespace, Unicode, previews, theme validation, file errors, the CLI entry point, and seeded malformed HTML/Unicode inputs. Round-6 cases add trimmed endnote URLs and clear `ValueError` handling for invalid UTF-8 theme text. Round-7 cases add seeded Markdown/HTML edge inputs and preview title UTF-8/output-size regressions. Python-Markdown is the only runtime dependency and is declared with a compatible minimum version; build environments should resolve and review current versions before packaging.
